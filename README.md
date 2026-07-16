@@ -102,7 +102,7 @@ src
 Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/yt-clone.git
+git clone https://github.com/Jamshed7664/youtube-clone.git
 ```
 
 Navigate to the project

@@ -1,0 +1,124 @@
+<nav class="side-nav" [ngClass]="{ collapsed: collapsed }">
+    <div class="side-scroll">
+        <div class="section">
+            <div *ngFor="let item of mainItems" class="nav-row" [ngClass]="{ active: item.active }">
+                <span class="material-symbols-outlined nav-icon">
+                    {{ item.icon }}
+                </span>
+                <span class="nav-label">{{ item.labelKey | translate }}</span>
+            </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="section">
+            <div class="section-title">
+                {{ 'SIDENAV_YOU' | translate }}
+            </div>
+            <div *ngFor="let item of youSection" class="nav-row">
+                <span class="material-symbols-outlined nav-icon">
+                    {{ item.icon }}
+                </span>
+                <span class="nav-label">{{ item.labelKey | translate }}</span>
+            </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="section">
+            <div class="section-title">
+                {{ 'SIDENAV_SUBSCRIPTIONS' | translate }}
+            </div>
+            <div *ngFor="let sub of subscriptions" class="nav-row">
+                <span class="material-symbols-outlined nav-icon">account_circle</span>
+                <span class="nav-label">{{ sub.labelKey }}</span>
+                <!-- or | translate if you create keys -->
+            </div>
+            <div class="nav-row">
+                <span class="material-symbols-outlined nav-icon">expand_more</span>
+                <span class="nav-label">{{ 'SIDENAV_SHOW_MORE' | translate }}</span>
+            </div>
+        </div>
+        <hr class="divider" />
+
+        <!-- You -->
+        <div class="section">
+            <div class="section-title">
+                {{ 'SIDENAV_YOU' | translate }}
+            </div>
+            <div *ngFor="let item of youSection" class="nav-row">
+                <span class="material-symbols-outlined nav-icon">
+                    {{ item.icon }}
+                </span>
+                <span class="nav-label">{{ item.labelKey | translate }}</span>
+            </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Explore -->
+        <div class="section">
+            <div class="section-title">
+                {{ 'SIDENAV_EXPLORE' | translate }}
+            </div>
+            <div *ngFor="let item of exploreSection" class="nav-row">
+                <span class="material-symbols-outlined nav-icon">
+                    {{ item.icon }}
+                </span>
+                <span class="nav-label">{{ item.labelKey | translate }}</span>
+            </div>
+            <div class="nav-row">
+                <span class="material-symbols-outlined nav-icon">expand_more</span>
+                <span class="nav-label">{{ 'SIDENAV_SHOW_MORE' | translate }}</span>
+            </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- More from YouTube -->
+        <div class="section">
+            <div class="section-title">
+                {{ 'SIDENAV_MORE_FROM_YT' | translate }}
+            </div>
+            <div *ngFor="let item of moreFromYoutube" class="nav-row">
+                <span class="material-symbols-outlined nav-icon" style="color: red;">
+                    {{ item.icon }}
+                </span>
+                <span class="nav-label" >{{ item.labelKey | translate }}</span>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <div class="footer-row">
+                <a href="#" class="footer-link">{{ 'FOOTER_ABOUT' | translate }}</a>
+                <a href="#" class="footer-link">{{ 'FOOTER_PRESS' | translate }}</a>
+                <a href="#" class="footer-link">{{ 'FOOTER_COPYRIGHT' | translate }}</a>
+            </div>
+        
+            <div class="footer-row">
+                <a href="#" class="footer-link">{{ 'FOOTER_CONTACT' | translate }}</a>
+                <a href="#" class="footer-link">{{ 'FOOTER_CREATORS' | translate }}</a>
+                <a href="#" class="footer-link">{{ 'FOOTER_ADVERTISE' | translate }}</a>
+                <a href="#" class="footer-link">{{ 'FOOTER_DEVELOPERS' | translate }}</a>
+            </div>
+        
+            <div class="footer-row">
+                <a href="#" class="footer-link">{{ 'FOOTER_TERMS' | translate }}</a>
+                <a href="#" class="footer-link">{{ 'FOOTER_PRIVACY' | translate }}</a>
+                <a href="#" class="footer-link">{{ 'FOOTER_POLICY_SAFETY' | translate }}</a>
+            </div>
+        
+            <div class="footer-row">
+                <a href="#" class="footer-link">{{ 'FOOTER_HOW_YT_WORKS' | translate }}</a>
+            </div>
+        
+            <div class="footer-row">
+                <a href="#" class="footer-link">{{ 'FOOTER_TEST_FEATURES' | translate }}</a>
+            </div>
+        
+            <div class="footer-copy">
+                © 2026 Google LLC
+            </div>
+        </div>
+    </div>
+</nav>

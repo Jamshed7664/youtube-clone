@@ -1,0 +1,290 @@
+:root {
+  /* shared design tokens */
+  --nav-width: 240px;
+  --topbar-height: 60px;
+  --radius-md: 8px;
+
+  /* default = light theme */
+  --bg-main: #ffffff;
+  --bg-elevated: #f1f1f1;
+  --bg-elevated-2: #e5e5e5;
+  --border-subtle: #d0d0d0;
+  --text-main: #0f0f0f;
+  --text-secondary: #606060;
+  --accent: #3ea6ff;
+  --scrollbar-thumb: #c0c0c0;
+  --scrollbar-track: #f1f1f1;
+}
+
+/* dark theme overrides */
+body.dark-theme {
+  --bg-main: #0f0f0f;
+  --bg-elevated: #181818;
+  --bg-elevated-2: #202020;
+  --border-subtle: #303030;
+  --text-main: #f1f1f1;
+  --text-secondary: #aaaaaa;
+  --accent: #3ea6ff;
+  --scrollbar-thumb: #3d3d3d;
+  --scrollbar-track: #0f0f0f;
+}
+
+/* base layout */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: Roboto, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* Material icons */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 25px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+/* Utility */
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+/* icon buttons */
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+body.dark-theme .icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* shared surfaces */
+.top-bar,
+.side-nav,
+.account-menu,
+.create-menu,
+.notif-panel {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+/* before – example */
+.notif-panel {
+  background-color: #282828;
+  color: #fff;
+}
+
+/* after */
+.notif-panel {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+/* before */
+.account-menu {
+  background-color: #282828;
+  color: #fff;
+}
+
+/* after */
+.account-menu {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.account-item {
+  color: var(--text-main);
+}
+
+.account-item .text-secondary {
+  color: var(--text-secondary);
+}
+
+/* before */
+.create-menu {
+  background-color: #282828;
+  color: #fff;
+}
+
+/* after */
+.create-menu {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+/* change this */
+.account-menu .material-symbols-outlined,
+.notif-panel .material-symbols-outlined,
+.create-menu .material-symbols-outlined {
+  color: var(--text-main);
+}
+:root {
+  /* shared tokens */
+  --nav-width: 240px;
+  --topbar-height: 60px;
+  --radius-md: 8px;
+
+  /* default = light theme */
+  --bg-main: #ffffff;
+  --bg-elevated: #f1f1f1;
+  --bg-elevated-2: #e5e5e5;
+  --border-subtle: #d0d0d0;
+  --text-main: #0f0f0f;
+  --text-secondary: #606060;
+  --accent: #3ea6ff;
+  --scrollbar-thumb: #c0c0c0;
+  --scrollbar-track: #f1f1f1;
+}
+
+/* dark theme overrides */
+body.dark-theme {
+  --bg-main: #0f0f0f;
+  --bg-elevated: #181818;
+  --bg-elevated-2: #202020;
+  --border-subtle: #303030;
+  --text-main: #f1f1f1;
+  --text-secondary: #aaaaaa;
+  --accent: #3ea6ff;
+  --scrollbar-thumb: #3d3d3d;
+  --scrollbar-track: #0f0f0f;
+}
+
+/* base layout */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: Roboto, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* Material Symbols global style */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 25px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+/* Utility */
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+/* icon buttons */
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+body.dark-theme .icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* shared surfaces */
+.top-bar,
+.side-nav,
+.account-menu,
+.create-menu,
+.notif-panel {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+}

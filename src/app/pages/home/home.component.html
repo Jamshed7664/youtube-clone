@@ -1,0 +1,22 @@
+<section class="home">
+  <div class="chips-row">
+    <button class="chip active">All</button>
+    <button class="chip">Music</button>
+    <button class="chip">Muhammad Owais Raza Qadri</button>
+    <button class="chip">The Tom and Jerry Show</button>
+    <button class="chip">Middle Eastern Music</button>
+    <button class="chip">Mixes</button>
+    <button class="chip">News</button>
+    <button class="chip">Live</button>
+    <button class="chip">Unboxing</button>
+    <button class="chip">Television comedy</button>
+    <button class="chip">Baking</button>
+  </div>
+
+  <div class="video-grid">
+    <app-video-card
+      *ngFor="let video of videos"
+      [video]="video">
+    </app-video-card>
+  </div>
+</section>

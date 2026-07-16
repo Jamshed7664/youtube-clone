@@ -1,0 +1,127 @@
+<div class="watch-page">
+    <div class="watch-main">
+        <!-- PLAYER -->
+        <div class="player-wrapper">
+            <iframe width="100%" height="100%" [src]="videoUrl" title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <!-- CHANNEL + ACTION BAR (red section) -->
+        <div class="video-info-bar" *ngIf="currentVideo">
+            <div class="info-left">
+                <div class="channel-avatar big-avatar">
+                    <span class="avatar-initial">
+                        {{ currentVideo.channel[0] | uppercase }}
+                    </span>
+                </div>
+                <div class="channel-meta">
+                    <div class="channel-name">
+                        {{ currentVideo.channel }}
+                    </div>
+                    <div class="channel-subs text-secondary">
+                        647K subscribers
+                    </div>
+                </div>
+                <button class="subscribe-btn">
+                    Subscribe
+                </button>
+            </div>
+
+            <div class="info-right">
+                <button class="pill-btn">
+                    <span class="material-symbols-outlined">thumb_up</span>
+                    133K
+                </button>
+                <button class="pill-btn">
+                    <span class="material-symbols-outlined">thumb_down</span>
+                </button>
+                <button class="pill-btn">
+                    <span class="material-symbols-outlined">share</span>
+                    Share
+                </button>
+                <button class="pill-btn">
+                    <span class="material-symbols-outlined">bookmark_add</span>
+                    Save
+                </button>
+                <button class="pill-btn">
+                    <span class="material-symbols-outlined">download</span>
+                    Download
+                </button>
+                <button class="icon-round-btn">
+                    <span class="material-symbols-outlined">more_horiz</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TITLE + META -->
+        <h1 class="video-title">
+            {{ currentVideo?.title || ('Playing video #' + videoId) }}
+        </h1>
+
+        <div class="video-meta-row" *ngIf="currentVideo">
+            <span class="stats">
+                {{ currentVideo.views }} • {{ currentVideo.age }} •
+                {{ currentVideo.channel }}
+            </span>
+        </div>
+
+        <!-- COMMENTS SECTION -->
+        <div class="comments-section">
+            <h2 class="comments-title">
+                {{ comments.length | number }} Comments
+            </h2>
+
+            <div class="add-comment-row">
+                <div class="avatar-circle">U</div>
+                <input class="add-comment-input" placeholder="Add a comment..." disabled />
+            </div>
+
+            <div class="comment" *ngFor="let c of comments">
+                <div class="avatar-circle">
+                    {{ c.user[0] | uppercase }}
+                </div>
+                <div class="comment-body">
+                    <div class="comment-header">
+                        <span class="comment-user">{{ c.user }}</span>
+                        <span class="comment-time">{{ c.time }}</span>
+                    </div>
+                    <div class="comment-text">
+                        {{ c.text }}
+                    </div>
+                    <div class="comment-actions">
+                        <span class="like-icon">👍</span>
+                        <span class="likes-count">{{ c.likes }}</span>
+                        <button class="reply-btn">Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR: UP NEXT -->
+<aside class="watch-sidebar">
+    <div class="sidebar-title">Up next</div>
+
+    <div class="related-list">
+        <div class="related-item" *ngFor="let video of relatedVideos" (click)="openFromRelated(video)">
+            <div class="related-thumb-wrapper">
+                <img class="related-thumb" [src]="video.thumbnailUrl" [alt]="video.title" alt="" />
+                <span class="related-duration">{{ video.duration }}</span>
+            </div>
+
+            <div class="related-meta">
+                <div class="related-title">
+                    {{ video.title }}
+                </div>
+                <div class="related-channel text-secondary">
+                    {{ video.channel }}
+                </div>
+                <div class="related-stats text-secondary">
+                    {{ video.views }} • {{ video.age }}
+                </div>
+            </div>
+        </div>
+    </div>
+</aside>
+</div>

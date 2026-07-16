@@ -1,0 +1,70 @@
+.video-card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.thumb-wrapper {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #333;
+}
+
+.thumb {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.duration {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 2px 4px;
+    font-size: 11px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.video-meta {
+    display: flex;
+    margin-top: 8px;
+    gap: 10px;
+}
+
+.channel-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background-color: #272727;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-initial {
+    font-size: 16px;
+}
+
+.meta-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.channel,
+.stats {
+    font-size: 12px;
+}

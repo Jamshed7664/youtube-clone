@@ -1,0 +1,26 @@
+<section class="search-page" *ngIf="query">
+    <h2 class="search-heading">
+        Results for "{{ query }}"
+    </h2>
+
+    <div class="search-list">
+        <div class="search-item" *ngFor="let video of results" (click)="openFromRelated(video)">
+            <div class="search-thumb-wrapper">
+                <img class="search-thumb" [src]="video.thumbnailUrl" alt="" [alt]="video.title" />
+                <span class="search-duration">{{ video.duration }}</span>
+            </div>
+
+            <div class="search-meta">
+                <div class="search-title">
+                    {{ video.title }}
+                </div>
+                <div class="search-channel text-secondary">
+                    {{ video.channel }}
+                </div>
+                <div class="search-stats text-secondary">
+                    {{ video.views }} • {{ video.age }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

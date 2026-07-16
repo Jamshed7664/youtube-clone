@@ -1,0 +1,74 @@
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+}
+
+.app-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.app-content {
+    flex: 1;
+    background-color: var(--bg-color);
+    padding: 16px 24px;
+    overflow-y: auto;
+}
+
+/* When viewport is narrow, reduce padding */
+@media (max-width: 768px) {
+    .app-content {
+        padding: 8px 8px 16px;
+    }
+}
+
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+}
+
+.app-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    position: relative;
+}
+
+.app-content {
+    flex: 1;
+    background-color: var(--bg-color);
+    padding: 16px 24px;
+    overflow-y: auto;
+}
+
+/* Less padding on small screens */
+@media (max-width: 768px) {
+    .app-content {
+        padding: 8px 8px 16px;
+    }
+}
+
+/* Overlay sidebar on watch page */
+.overlay-side-nav {
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    height: calc(100vh - var(--topbar-height));
+    z-index: 120;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.6);
+    background-color: var(--bg-elevated);
+}
+
+/* On small screens make sure width is good */
+@media (max-width: 800px) {
+    .overlay-side-nav {
+        width: 240px;
+    }
+}

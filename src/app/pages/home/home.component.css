@@ -1,0 +1,54 @@
+.home {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Chips row */
+.chips-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.chips-row::-webkit-scrollbar {
+    height: 6px;
+}
+
+.chip {
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.chip.active {
+    background-color: #f1f1f1;
+    color: #000;
+    border-color: #f1f1f1;
+}
+
+.chip:hover {
+    background-color: #3f3f3f;
+}
+
+/* Video grid similar to YouTube */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+/* Adjust spacing on small screens */
+@media (max-width: 600px) {
+    .video-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+    }
+}

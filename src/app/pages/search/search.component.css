@@ -1,0 +1,77 @@
+.search-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.search-heading {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+/* list of small items */
+.search-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* one result row – same idea as related-item */
+.search-item {
+    display: flex;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.search-item:hover {
+    background-color: #222;
+}
+
+.search-thumb-wrapper {
+    position: relative;
+    width: 168px;
+    min-width: 168px;
+    height: 94px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #333;
+}
+
+.search-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.search-duration {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    padding: 2px 4px;
+    font-size: 11px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.search-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.search-channel,
+.search-stats {
+    font-size: 12px;
+}

@@ -1,0 +1,205 @@
+<header class="top-bar">
+    <!-- Left: menu + logo -->
+    <div class="top-left">
+        <button class="icon-btn material-symbols-outlined" (click)="onMenuClick()">
+            <span class="material-symbol">menu</span>
+        </button>
+        <div class="logo" routerLink="">
+            <div class="logo-icon">
+                <span class="play-triangle"></span>
+            </div>
+            <span class="logo-text">{{ 'APP_TITLE' | translate }}</span>
+            <span class="logo-region">IN</span>
+        </div>
+    </div>
+
+    <!-- Center: search -->
+    <div class="top-center">
+        <form class="search-wrapper" (ngSubmit)="onSearch()">
+            <input class="search-input" [placeholder]="'SEARCH_PLACEHOLDER' | translate" type="text" [(ngModel)]="query"
+                name="query" />
+            <button class="search-btn" type="submit">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+        </form>
+        <button class="mic-btn icon-btn" type="button">
+            <span class="material-symbols-outlined">mic</span>
+        </button>
+    </div>
+
+    <!-- Right: icons -->
+    <div class="top-right">
+
+        <!-- Theme toggle button -->
+        <button class="icon-btn theme-toggle-btn" type="button" (click)="onToggleAppearance()">
+            <!-- show moon in light mode, sun in dark mode -->
+            <span class="material-symbols-outlined" *ngIf="theme.currentTheme === 'light'">
+                dark_mode
+            </span>
+            <span class="material-symbols-outlined" *ngIf="theme.currentTheme === 'dark'">
+                light_mode
+            </span>
+        </button>
+        
+        <div class="lang-switcher">
+            <button #langButton class="lang-btn" type="button" (click)="showLangMenu = !showLangMenu">
+                {{ currentLangLabel }}
+                <span class="material-symbols-outlined">expand_more</span>
+            </button>
+
+            <div #langMenu class="lang-menu" *ngIf="showLangMenu">
+                <div class="lang-item" (click)="changeLang('en')">English</div>
+                <div class="lang-item" (click)="changeLang('hi')">हिन्दी</div>
+                <div class="lang-item" (click)="changeLang('ur')">اردو</div>
+            </div>
+        </div>
+
+        <button class="icon-btn material-symbols-outlined" (click)="toggleCreateMenu()">
+            <span class="material-symbol">video_call</span>
+        </button>
+
+        <!-- Notifications with red badge -->
+        <button class="icon-btn notif-btn material-symbols-outlined" type="button" (click)="toggleNotifications()">
+            <span class="material-symbol">notifications</span>
+            <span class="notif-badge">2</span>
+        </button>
+
+        <div class="avatar" (click)="toggleAccountMenu()">
+            <span>U</span>
+        </div>
+    </div>
+
+    <!-- Notification dropdown panel -->
+    <div class="notif-panel" *ngIf="showNotifications">
+        <div class="notif-header">
+            <span>{{ 'NOTIFICATIONS' | translate }}</span>
+            <span class="material-symbols-outlined">settings</span>
+        </div>
+
+        <div class="notif-item" *ngFor="let n of notifications">
+            <div class="notif-avatar">
+                <span>{{ n.avatar }}</span>
+            </div>
+            <div class="notif-content">
+                <div class="notif-title">
+                    {{ n.title }}
+                </div>
+                <div class="notif-time text-secondary">
+                    {{ n.time }}
+                </div>
+            </div>
+            <img *ngIf="n.thumb" class="notif-thumb" [src]="n.thumb" alt="" />
+            <button class="icon-btn notif-more">
+                <span class="material-symbols-outlined">more_vert</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Account menu -->
+<div class="account-menu" *ngIf="showAccountMenu">
+    <div class="account-header">
+        <div class="account-avatar">
+            <span>U</span>
+        </div>
+        <div class="account-header-text">
+            <div class="account-name">Smart Coding</div>
+            <div class="account-handle text-secondary">Smart-coding-7664</div>
+            <button class="account-link">
+                {{ 'VIEW_CHANNEL' | translate }}
+            </button>
+        </div>
+    </div>
+
+    <div class="account-section">
+        <div class="account-item">
+            <span class="material-symbols-outlined">account_circle</span>
+            <span>{{ 'GOOGLE_ACCOUNT' | translate }}</span>
+        </div>
+        <div class="account-item">
+            <span class="material-symbols-outlined">switch_account</span>
+            <span>{{ 'SWITCH_ACCOUNT' | translate }}</span>
+            <span class="material-symbols-outlined arrow-icon">chevron_right</span>
+        </div>
+        <div class="account-item">
+            <span class="material-symbols-outlined">logout</span>
+            <span>{{ 'SIGN_OUT' | translate }}</span>
+        </div>
+    </div>
+
+    <div class="account-section">
+        <div class="account-item">
+            <span class="material-symbols-outlined">analytics</span>
+            <span>{{ 'YOUTUBE_STUDIO' | translate }}</span>
+        </div>
+        <div class="account-item">
+            <span class="material-symbols-outlined">payments</span>
+            <span>{{ 'PURCHASES_MEMBERSHIPS' | translate }}</span>
+        </div>
+    </div>
+
+    <div class="account-section">
+        <div class="account-item">
+            <span class="material-symbols-outlined">security</span>
+            <span>{{ 'YOUR_DATA_YT' | translate }}</span>
+        </div>
+        <div class="account-item" (click)="onToggleAppearance()">
+            <span class="material-symbols-outlined">dark_mode</span>
+            <span>{{ appearanceLabel }}</span>
+            <span class="material-symbols-outlined arrow-icon">chevron_right</span>
+        </div>
+        <div class="account-item">
+            <span class="material-symbols-outlined">translate</span>
+            <span>{{ 'DISPLAY_LANGUAGE' | translate }}</span>
+            <span class="material-symbols-outlined arrow-icon">chevron_right</span>
+        </div>
+        <div class="account-item">
+            <span class="material-symbols-outlined">flag</span>
+            <span>{{ 'RESTRICTED_MODE' | translate }}</span>
+            <span class="material-symbols-outlined arrow-icon">chevron_right</span>
+        </div>
+        <div class="account-item">
+            <span class="material-symbols-outlined">public</span>
+            <span>{{ 'LOCATION_INDIA' | translate }}</span>
+            <span class="material-symbols-outlined arrow-icon">chevron_right</span>
+        </div>
+        <div class="account-item">
+            <span class="material-symbols-outlined">keyboard</span>
+            <span>{{ 'KEYBOARD_SHORTCUTS' | translate }}</span>
+        </div>
+    </div>
+
+    <div class="account-section">
+        <div class="account-item">
+            <span class="material-symbols-outlined">settings</span>
+            <span>{{ 'SETTINGS_MENU' | translate }}</span>
+        </div>
+    </div>
+
+    <div class="account-section">
+        <div class="account-item">
+            <span class="material-symbols-outlined">help</span>
+            <span>{{ 'HELP' | translate }}</span>
+        </div>
+        <div class="account-item">
+            <span class="material-symbols-outlined">feedback</span>
+            <span>{{ 'SEND_FEEDBACK' | translate }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- Create menu -->
+<div #createMenu class="create-menu" *ngIf="showCreateMenu">
+    <div class="create-item">
+        <span class="material-symbols-outlined">smart_display</span>
+        <span>{{ 'UPLOAD_VIDEO' | translate }}</span>
+    </div>
+    <div class="create-item">
+        <span class="material-symbols-outlined">podcasts</span>
+        <span>{{ 'GO_LIVE' | translate }}</span>
+    </div>
+    <div class="create-item">
+        <span class="material-symbols-outlined">edit</span>
+        <span>{{ 'CREATE_POST' | translate }}</span>
+    </div>
+</div>

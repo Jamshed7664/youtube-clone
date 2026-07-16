@@ -1,0 +1,25 @@
+<article class="video-card" (click)="openVideo()">
+    <div class="thumb-wrapper">
+        <img class="thumb" [src]="video.thumbnailUrl" [alt]="video.title" alt=""  />
+        <span class="duration">{{ video.duration }}</span>
+    </div>
+
+    <div class="video-meta">
+        <div class="channel-avatar">
+            <span class="avatar-initial">
+                {{ video.channel[0] | uppercase }}
+            </span>
+        </div>
+        <div class="meta-text">
+            <h3 class="title">
+                {{ video.title }}
+            </h3>
+            <div class="channel text-secondary">
+                {{ video.channel }}
+            </div>
+            <div class="stats text-secondary">
+                {{ video.views }} • {{ video.age }}
+            </div>
+        </div>
+    </div>
+</article>
